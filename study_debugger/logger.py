@@ -1,15 +1,14 @@
-"""JSONL query logger.
-
-TODO (implement with Claude Code):
-- log_query(record: dict) appends one JSON line to logs/queries.jsonl.
-- Create the logs/ directory if missing.
-- Suggested fields: timestamp, mode, model, input_tokens, output_tokens,
-  latency_ms, question (truncated). Logging tokens + latency now makes Phase 4
-  monitoring almost free.
-"""
-
 from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+_LOG_PATH = Path("logs/queries.jsonl")
 
 
 def log_query(record: dict) -> None:
-    raise NotImplementedError("Implement with Claude Code — see CLAUDE.md")
+    _LOG_PATH.parent.mkdir(exist_ok=True)
+    entry = {"timestamp": datetime.now(timezone.utc).isoformat(), **record}
+    with _LOG_PATH.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
