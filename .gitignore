@@ -1,0 +1,16 @@
+# Secrets — NEVER commit
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# Logs (keep the folder, ignore the data)
+logs/*.jsonl
+
+# OS
+.DS_Store
